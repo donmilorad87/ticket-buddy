@@ -4,6 +4,8 @@ All notable changes to BS Ticket Buddy. Format: [Keep a Changelog](https://keepa
 versions: [SemVer](https://semver.org/). Newest first.
 
 ## [Unreleased]
+
+## [1.1.0] - 2026-12-18
 ### Added
 - Three PDF guides as reference files for the AI: writing good Jira tickets, acceptance criteria and Definition of Done, bug reports (`npm run seed -- <PROJECT>` uploads them).
 ### Changed
@@ -27,5 +29,6 @@ versions: [SemVer](https://semver.org/). Newest first.
 ### Removed
 - The old BonusFinder setup (company Jira host and account, assistant ids, unused dependencies).
 
-[Unreleased]: https://github.com/donmilorad87/ticket-buddy/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/donmilorad87/ticket-buddy/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/donmilorad87/ticket-buddy/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/donmilorad87/ticket-buddy/releases/tag/v1.0.0
