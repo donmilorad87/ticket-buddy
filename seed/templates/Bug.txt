@@ -1,0 +1,38 @@
+h2. Summary
+_What is broken, in one sentence._
+
+h2. Environment
+* App / version: _TBD_
+* Platform, device, browser: _TBD_
+* Environment: _production / staging / local_
+* Account type or role (no personal data): _TBD_
+
+h2. Steps to reproduce
+# _Step_
+
+h2. Expected result
+_What should happen._
+
+h2. Actual result
+_What happens instead, exact error message if any._
+
+h2. Frequency
+_Always / sometimes (x of y tries) / once_
+
+h2. Severity and impact
+* Severity: _Blocker / Critical / Major / Minor / Trivial_
+* Who is affected and how many: _TBD_
+* Workaround: _TBD_
+
+h2. Logs, screenshots, links
+* _Attached files, log lines, request ids_
+
+h2. Suspected cause
+_Optional: only if known._
+
+h2. Acceptance criteria for the fix
+# The steps above produce the expected result
+# A regression test covers this case
+# No new errors in logs
+
+h2. Open questions

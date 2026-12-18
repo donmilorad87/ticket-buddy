@@ -1,0 +1,26 @@
+h2. Goal
+_The business or user outcome in 1-2 sentences: why we do this now._
+
+h2. Background
+_Current situation, the problem, links to research or requests._
+
+h2. Scope
+* _What is included_
+
+h2. Out of scope
+* _What is explicitly not included_
+
+h2. Success metrics
+* _Measurable result: metric, target value, by when_
+
+h2. Planned stories
+# _Story 1 (one line each)_
+
+h2. Dependencies and risks
+* _Teams, services, approvals, deadlines; risk and mitigation_
+
+h2. Stakeholders
+* Owner: _TBD_
+* Reviewers: _TBD_
+
+h2. Open questions

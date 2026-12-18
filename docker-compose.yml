@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: ticketbuddy-postgres
+    restart: unless-stopped
+    # host network: Docker on this machine has no free address pools for a bridge network
+    network_mode: host
+    command: ["postgres", "-p", "5442", "-c", "listen_addresses=127.0.0.1"]
+    environment:
+      POSTGRES_USER: ticketbuddy
+      POSTGRES_PASSWORD: ticketbuddy
+      POSTGRES_DB: ticketbuddy
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+volumes:
+  pgdata:

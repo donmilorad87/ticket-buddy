@@ -1,0 +1,14 @@
+h2. What to do
+_One focused piece of work of the parent issue._
+
+h2. Acceptance criteria
+# _Verifiable result_
+
+h2. Technical notes
+* _Files, endpoints, components touched_
+
+h2. Definition of done
+* Matches the parent's acceptance criteria for this part
+* Reviewed (In Review) and tested
+
+h2. Open questions

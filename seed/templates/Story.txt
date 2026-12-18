@@ -1,0 +1,28 @@
+h2. User story
+As a _<role>_, I want _<capability>_, so that _<benefit>_.
+
+h2. Context
+_Why this matters, where it happens in the product, related tickets._
+
+h2. Acceptance criteria
+# Given _<precondition>_, when _<action>_, then _<result>_.
+
+h2. Edge cases and errors
+* _Invalid input, empty state, no permission, network error, mobile_
+
+h2. UX / design
+* _Link to design or short description of the screens_
+
+h2. Technical notes
+* _APIs, data changes, feature flags, performance or security notes_
+
+h2. Out of scope
+* _What this story does not cover_
+
+h2. Definition of done
+* Acceptance criteria met and demoed
+* Code reviewed (In Review) and covered by automated tests
+* Passed In Testing and In Product Testing
+* Docs and changelog updated
+
+h2. Open questions

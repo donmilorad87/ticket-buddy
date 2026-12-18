@@ -1,0 +1,21 @@
+h2. Context
+_Why this task is needed and what it unblocks._
+
+h2. What to do
+* _Step or checklist item_
+
+h2. Acceptance criteria
+# _Verifiable result_
+
+h2. Technical notes
+* _Systems, configs, commands, links_
+
+h2. Dependencies
+* _Other tickets, access, people_
+
+h2. Definition of done
+* Work done and verified
+* Reviewed (In Review)
+* Docs or runbook updated if anything changed
+
+h2. Open questions
