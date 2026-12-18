@@ -16,6 +16,17 @@ npm test                  # unit tests (node:test)
 npm run dev               # Socket Mode (WebSocket): no public URL needed
 ```
 
+Reference instructions + per-type templates: `npm run seed -- TB` (files in `seed/`, overwrites that project's).
+
+## CI/CD (`.github/workflows/ci-cd.yml`)
+
+- Push or PR to `master`: typecheck, tests, `npm audit`.
+- Tag `vX.Y.Z` (= `package.json` version, with a `CHANGELOG.md` section): the same, then a Docker image
+  `ghcr.io/donmilorad87/ticket-buddy:X.Y.Z` + `:latest` and a GitHub Release.
+- Hosting: not Hostinger (shared PHP hosting stops background processes after about an hour and has no Postgres).
+  Run the image anywhere with Docker: `docker compose --profile prod up -d` (uses `.env`).
+  Stop `npm run dev` first: two running bots would split the Slack events.
+
 Migrations in `drizzle/` run on startup; after changing `src/db/schema.ts` run `npm run db:generate`.
 
 Slack app: "BS Ticket Buddy" (icon in `assets/slack-icon.png`), Socket Mode, scopes `commands`, `chat:write`, `files:read`, event `app_home_opened`.

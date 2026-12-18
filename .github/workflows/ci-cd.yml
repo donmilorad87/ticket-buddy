@@ -1,0 +1,88 @@
+name: CI/CD
+
+# push / PR to master: typecheck + tests + npm audit.
+# tag vX.Y.Z: the same, then release check -> Docker image to GHCR (X.Y.Z + latest) -> GitHub Release.
+# Hosting: the bot is a long-running Node process with Postgres, so it does not run on Hostinger shared hosting;
+# run the image with `docker compose --profile prod up -d` (see README).
+on:
+  push:
+    branches: [master]
+    tags: ["v*.*.*"]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+
+jobs:
+  test:
+    name: 🧪 Typecheck, tests, audit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - name: Audit production dependencies (high and critical fail)
+        run: npm audit --omit=dev --audit-level=high
+
+  release-check:
+    name: 🏷️ Release check
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: test
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Tag matches package.json, is newest, and is on master
+        run: |
+          tag="${GITHUB_REF_NAME}"
+          version="v$(node -p "require('./package.json').version")"
+          [ "$tag" = "$version" ] || { echo "::error::tag $tag != package.json $version"; exit 1; }
+          git merge-base --is-ancestor "$GITHUB_SHA" origin/master || { echo "::error::$tag is not on master"; exit 1; }
+          newest="$(git tag -l 'v*.*.*' --sort=-v:refname | head -1)"
+          [ "$newest" = "$tag" ] || { echo "::error::$tag is not the newest tag ($newest)"; exit 1; }
+          grep -q "^## \[${tag#v}\]" CHANGELOG.md || { echo "::error::CHANGELOG.md has no [${tag#v}] section"; exit 1; }
+
+  publish:
+    name: 🐳 Docker image + GitHub Release
+    needs: release-check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      packages: write
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build and push to GHCR
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          image="ghcr.io/${GITHUB_REPOSITORY,,}"
+          version="${GITHUB_REF_NAME#v}"
+          echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker build \
+            --label "org.opencontainers.image.source=https://github.com/${GITHUB_REPOSITORY}" \
+            --label "org.opencontainers.image.version=${version}" \
+            -t "$image:$version" -t "$image:latest" .
+          docker push "$image:$version"
+          docker push "$image:latest"
+          echo "### 🐳 \`$image:$version\`" >> "$GITHUB_STEP_SUMMARY"
+      - name: GitHub Release with the CHANGELOG section
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          awk -v v="$version" '$0 ~ "^## \\[" v "\\]" {on=1; next} on && /^## \[/ {exit} on && !/^\[.*\]: / {print}' CHANGELOG.md > notes.md
+          gh release create "$GITHUB_REF_NAME" --title "$GITHUB_REF_NAME" --notes-file notes.md

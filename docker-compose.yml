@@ -1,3 +1,5 @@
+# Dev: `docker compose up -d` starts Postgres only; run the bot with `npm run dev`.
+# Run the released image instead: `docker compose --profile prod up -d` (reads .env).
 services:
   postgres:
     image: postgres:17-alpine
@@ -12,5 +14,14 @@ services:
       POSTGRES_DB: ticketbuddy
     volumes:
       - pgdata:/var/lib/postgresql/data
+
+  bot:
+    image: ghcr.io/donmilorad87/ticket-buddy:latest
+    container_name: ticketbuddy-bot
+    profiles: ["prod"]
+    restart: unless-stopped
+    network_mode: host
+    env_file: .env
+    depends_on: [postgres]
 volumes:
   pgdata:

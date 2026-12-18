@@ -7,7 +7,8 @@
     "test": "node --import tsx --test 'src/**/*.test.ts'",
     "start": "tsx src/index.ts",
     "typecheck": "tsc --noEmit",
-    "db:generate": "drizzle-kit generate"
+    "db:generate": "drizzle-kit generate",
+    "seed": "tsx src/seed.ts"
   },
   "keywords": [],
   "author": "",
@@ -17,13 +18,13 @@
     "@slack/bolt": "^5.2.1",
     "drizzle-orm": "^0.45.4",
     "openai": "^7.77.0",
-    "pg": "^8.23.1"
+    "pg": "^8.23.1",
+    "tsx": "^4.23.16"
   },
   "devDependencies": {
     "@types/node": "^22.20.8",
     "@types/pg": "^8.23.1",
     "drizzle-kit": "^0.31.11",
-    "tsx": "^4.23.16",
     "typescript": "^7.1.2"
   },
   "type": "module"

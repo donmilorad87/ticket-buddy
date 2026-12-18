@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { drizzle } from "drizzle-orm/node-postgres";
 import { migrate } from "drizzle-orm/node-postgres/migrator";
 import { loadConfig } from "./config.ts";
@@ -6,7 +7,7 @@ import { Settings } from "./settings.ts";
 import { Drafts } from "./drafts.ts";
 import { createApp } from "./app.ts";
 
-process.loadEnvFile();
+if (existsSync(".env")) process.loadEnvFile(); // in Docker the env comes from compose
 const config = loadConfig();
 const db = drizzle(config.databaseUrl);
 await migrate(db, { migrationsFolder: "drizzle" });
