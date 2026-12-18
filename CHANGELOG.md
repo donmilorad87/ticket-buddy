@@ -4,6 +4,10 @@ All notable changes to BS Ticket Buddy. Format: [Keep a Changelog](https://keepa
 versions: [SemVer](https://semver.org/). Newest first.
 
 ## [Unreleased]
+### Added
+- Three PDF guides as reference files for the AI: writing good Jira tickets, acceptance criteria and Definition of Done, bug reports (`npm run seed -- <PROJECT>` uploads them).
+### Fixed
+- The bot no longer stops at startup when Jira is briefly unreachable: it retries 5 times before giving up.
 
 ## [1.0.0] - 2026-12-18
 ### Security

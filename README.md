@@ -16,7 +16,7 @@ npm test                  # unit tests (node:test)
 npm run dev               # Socket Mode (WebSocket): no public URL needed
 ```
 
-Reference instructions + per-type templates: `npm run seed -- TB` (files in `seed/`, overwrites that project's).
+Reference instructions, per-type templates and PDF guides: `npm run seed -- TB` (files in `seed/`; overwrites that project's instructions and templates, replaces guides with the same name). The guides' sources are `seed/guides/*.html`; rebuild a PDF with `google-chrome --headless=new --no-pdf-header-footer --print-to-pdf=seed/files/<name>.pdf seed/guides/<name>.html`.
 
 ## CI/CD (`.github/workflows/ci-cd.yml`)
 

@@ -57,6 +57,15 @@ export class Settings {
     if (files.length) await this.db.insert(projectFiles).values(files.map((f) => ({ projectKey, ...f })));
   }
 
+  /** Adds files, replacing the project's files with the same name (used by the seed, so reruns do not duplicate). */
+  async replaceFiles(projectKey: string, files: RefFile[]): Promise<void> {
+    if (!files.length) return;
+    await this.db.transaction(async (tx) => {
+      await tx.delete(projectFiles).where(and(eq(projectFiles.projectKey, projectKey), inArray(projectFiles.name, files.map((f) => f.name))));
+      await tx.insert(projectFiles).values(files.map((f) => ({ projectKey, ...f })));
+    });
+  }
+
   /** Scoped to the project so a forged id cannot delete another project's file. */
   async removeFiles(projectKey: string, ids: number[]): Promise<void> {
     if (ids.length) await this.db.delete(projectFiles).where(and(eq(projectFiles.projectKey, projectKey), inArray(projectFiles.id, ids)));

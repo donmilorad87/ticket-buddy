@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><style>body{font:11pt/1.45 "DejaVu Sans",Arial,sans-serif;color:#1f2937;margin:28px 36px}h1{color:#1d4ed8;font-size:20pt;margin:0 0 4px}h2{color:#1d4ed8;font-size:13pt;margin:18px 0 6px;border-bottom:1px solid #dbeafe;padding-bottom:3px}p.sub{color:#6b7280;margin:0 0 14px}code,pre{font-family:"DejaVu Sans Mono",monospace;font-size:9.5pt;background:#f3f4f6}pre{padding:8px 10px;border-radius:4px;white-space:pre-wrap}table{border-collapse:collapse;width:100%;font-size:10pt}td,th{border:1px solid #d1d5db;padding:4px 6px;text-align:left;vertical-align:top}th{background:#eff6ff}.bad{color:#b91c1c}.good{color:#15803d}li{margin:2px 0}</style><title>Writing good Jira tickets</title></head><body>
+<h1>Writing good Jira tickets</h1><p class="sub">Blazing Sun team guide · used by BS Ticket Buddy as reference</p>
+<h2>1. One ticket, one outcome</h2>
+<ul><li>A ticket describes <b>one result</b> someone can verify. If the description needs "and also", split it.</li>
+<li>Pick the type by size and intent: <b>Epic</b> = a goal spanning several stories (weeks); <b>Story</b> = user-visible value, done in one sprint; <b>Task</b> = technical or operational work without direct user value; <b>Bug</b> = existing behaviour that is wrong; <b>Sub-task</b> = a step of one story/task/bug, done in a day or two.</li>
+<li>Link it: stories, tasks and bugs to their epic; sub-tasks to their parent; related or blocking tickets with issue links.</li></ul>
+<h2>2. The summary</h2>
+<ul><li>Max ~80 characters, readable on a board card without opening it.</li>
+<li>Start with the component in brackets, then: an imperative for work (<i>[Auth] Add Google sign-in</i>) or the symptom for a bug (<i>[Mobile] Login button does nothing while keyboard is open</i>).</li>
+<li class="bad">Avoid: "Fix login", "Improvements", "Question", "Urgent!!!", names of people.</li></ul>
+<h2>3. The description</h2>
+<ul><li>Follow the template of the issue type; keep every section, write TBD where you do not know yet.</li>
+<li><b>Why</b> before <b>what</b>: the context tells the developer which trade-offs are acceptable.</li>
+<li>Write for three readers: the developer (what to build), the tester (how to check it), the product owner (why it matters).</li>
+<li>Be concrete: real screen names, field names, roles, numbers, error texts. Put assumptions and unknowns under <b>Open questions</b>.</li>
+<li>Never include passwords, tokens or personal data; reference an account type instead of a real user.</li></ul>
+<h2>4. Stories: INVEST</h2>
+<table><tr><th>Independent</th><td>Can be built and released without waiting on another story where possible.</td></tr>
+<tr><th>Negotiable</th><td>Describes the need, not a fixed solution; details are agreed in refinement.</td></tr>
+<tr><th>Valuable</th><td>A user or the business notices the result.</td></tr>
+<tr><th>Estimable</th><td>The team understands it well enough to size it.</td></tr>
+<tr><th>Small</th><td>Fits in one sprint; otherwise split by workflow step, rule, data type or platform.</td></tr>
+<tr><th>Testable</th><td>Has acceptance criteria a tester can verify.</td></tr></table>
+<h2>5. Fields and hygiene</h2>
+<ul><li><b>Priority</b> is about order of work; <b>severity</b> (bugs) is about impact. Do not mark everything Highest.</li>
+<li>Labels and components make filters and reports work: use existing ones before inventing new ones.</li>
+<li>Attach evidence: screenshots, designs, logs, specs. Link to the design or document instead of pasting it.</li>
+<li>Keep the ticket current: when scope changes, update the description, not only the comments.</li></ul>
+<h2>6. Example</h2>
+<p class="bad"><b>Weak:</b> "Login with Google - we need google login, see slack"</p>
+<p class="good"><b>Strong:</b> "[Auth] Add Google sign-in to the login screen", with the user story, why (40% of sign-ups abandon the password form), acceptance criteria for success, cancelled consent and Google errors, the design link, and an open question about linking existing accounts with the same email.</p>
+</body></html>

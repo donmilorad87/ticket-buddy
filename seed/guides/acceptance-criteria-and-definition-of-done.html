@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><style>body{font:11pt/1.45 "DejaVu Sans",Arial,sans-serif;color:#1f2937;margin:28px 36px}h1{color:#1d4ed8;font-size:20pt;margin:0 0 4px}h2{color:#1d4ed8;font-size:13pt;margin:18px 0 6px;border-bottom:1px solid #dbeafe;padding-bottom:3px}p.sub{color:#6b7280;margin:0 0 14px}code,pre{font-family:"DejaVu Sans Mono",monospace;font-size:9.5pt;background:#f3f4f6}pre{padding:8px 10px;border-radius:4px;white-space:pre-wrap}table{border-collapse:collapse;width:100%;font-size:10pt}td,th{border:1px solid #d1d5db;padding:4px 6px;text-align:left;vertical-align:top}th{background:#eff6ff}.bad{color:#b91c1c}.good{color:#15803d}li{margin:2px 0}</style><title>Acceptance criteria and Definition of Done</title></head><body>
+<h1>Acceptance criteria &amp; Definition of Done</h1><p class="sub">Blazing Sun team guide · used by BS Ticket Buddy as reference</p>
+<h2>1. Acceptance criteria (per ticket)</h2>
+<p>Acceptance criteria say <b>when this ticket is right</b>. They are written before development, agreed in refinement, and a tester checks them one by one.</p>
+<ul><li>Use <b>Given / When / Then</b>: precondition, action, observable result.</li>
+<li>One behaviour per criterion; numbered so a reviewer can say "criterion 3 fails".</li>
+<li>Observable and testable: no "fast", "user-friendly", "works well" without a number or a visible result.</li>
+<li>Cover the unhappy paths: invalid input, empty state, no permission, network or third-party error, duplicate action, mobile layout.</li>
+<li>Describe behaviour, not implementation (no class or table names unless they are the requirement).</li></ul>
+<pre>1. Given a signed-out user on the login screen, when they choose "Continue with Google"
+   and grant consent, then they are signed in and land on their dashboard.
+2. Given the Google consent screen, when the user cancels, then they return to the login
+   screen with the message "Google sign-in was cancelled" and nothing is created.
+3. Given Google returns an error, when sign-in fails, then an error message is shown,
+   the error is logged with a request id, and the user can try again.
+4. Given an existing account with the same email, when the user signs in with Google,
+   then (TBD in Open questions: link accounts or ask to sign in with password first).</pre>
+<p class="bad">Weak: "Google login works." · "Handle errors." · "Should be fast."</p>
+<h2>2. Definition of Done (for every ticket)</h2>
+<p>The Definition of Done is the <b>same checklist for all tickets</b>; acceptance criteria are specific to one ticket. A ticket moves forward only when the checklist for its column is met.</p>
+<table><tr><th>Column</th><th>Done when</th></tr>
+<tr><td>In Development</td><td>Branch per ticket; code follows the coding standard; automated tests written for the acceptance criteria.</td></tr>
+<tr><td>In Review</td><td>Pull request reviewed and approved; CI green (lint, tests, audit); no open review comments.</td></tr>
+<tr><td>In Testing</td><td>Deployed to a test environment; every acceptance criterion checked by QA; regression around the change checked.</td></tr>
+<tr><td>In Product Testing</td><td>Product owner accepted the result against the user story and design.</td></tr>
+<tr><td>Ready for Release</td><td>Changelog entry written; docs or runbook updated; migrations and config documented.</td></tr>
+<tr><td>Released / Done</td><td>Released to production, health checks green, no new errors in logs; ticket closed.</td></tr></table>
+<h2>3. Common mistakes</h2>
+<ul><li>Acceptance criteria that repeat the summary ("User can log in with Google") instead of describing results.</li>
+<li>Only the happy path; errors are discovered in testing, which costs a second cycle.</li>
+<li>Criteria changed silently in comments: update the description and tell the assignee.</li></ul>
+</body></html>

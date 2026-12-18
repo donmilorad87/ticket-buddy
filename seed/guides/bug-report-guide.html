@@ -1,0 +1,31 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><style>body{font:11pt/1.45 "DejaVu Sans",Arial,sans-serif;color:#1f2937;margin:28px 36px}h1{color:#1d4ed8;font-size:20pt;margin:0 0 4px}h2{color:#1d4ed8;font-size:13pt;margin:18px 0 6px;border-bottom:1px solid #dbeafe;padding-bottom:3px}p.sub{color:#6b7280;margin:0 0 14px}code,pre{font-family:"DejaVu Sans Mono",monospace;font-size:9.5pt;background:#f3f4f6}pre{padding:8px 10px;border-radius:4px;white-space:pre-wrap}table{border-collapse:collapse;width:100%;font-size:10pt}td,th{border:1px solid #d1d5db;padding:4px 6px;text-align:left;vertical-align:top}th{background:#eff6ff}.bad{color:#b91c1c}.good{color:#15803d}li{margin:2px 0}</style><title>Bug report guide</title></head><body>
+<h1>Writing a good bug report</h1><p class="sub">Blazing Sun team guide · used by BS Ticket Buddy as reference</p>
+<h2>1. The goal</h2>
+<p>A developer who has never seen the problem can <b>reproduce it on the first try</b>, and a tester can later <b>confirm the fix</b>.</p>
+<h2>2. What every bug needs</h2>
+<ul><li><b>Summary:</b> component + symptom: <i>[Checkout] Total is not updated after removing a coupon</i>.</li>
+<li><b>Environment:</b> app version or commit, platform, device, OS, browser, environment (production / staging / local), account type or role.</li>
+<li><b>Steps to reproduce:</b> numbered, starting from a known state ("signed in as a customer with 2 items in the cart"). One action per step.</li>
+<li><b>Expected result</b> and <b>Actual result:</b> separate, concrete, with the exact error text.</li>
+<li><b>Frequency:</b> always / sometimes (x of y tries) / once.</li>
+<li><b>Evidence:</b> screenshot or screen recording, console or server log lines, request id, timestamp with time zone.</li>
+<li><b>Impact:</b> who is affected, how many, money or data at risk, is there a workaround.</li></ul>
+<h2>3. Severity is not priority</h2>
+<table><tr><th>Severity</th><th>Meaning</th><th>Example</th></tr>
+<tr><td>Blocker</td><td>No workaround; core flow or the whole product down</td><td>Nobody can log in</td></tr>
+<tr><td>Critical</td><td>Data loss, security or money issue, or a core flow broken for many users</td><td>Payments charged twice</td></tr>
+<tr><td>Major</td><td>Important feature broken, a workaround exists</td><td>Export fails, copy-paste works</td></tr>
+<tr><td>Minor</td><td>Small functional issue, limited impact</td><td>Sorting ignores accents</td></tr>
+<tr><td>Trivial</td><td>Cosmetic</td><td>Misaligned icon</td></tr></table>
+<p>Severity is set by the reporter from impact. <b>Priority</b> (when we fix it) is set by the product owner and may differ: a trivial typo on the pricing page can still be high priority.</p>
+<h2>4. Done for a bug</h2>
+<ul><li>The steps to reproduce now give the expected result, on the reported environment.</li>
+<li>A regression test covers the case, so it cannot return unnoticed.</li>
+<li>Root cause noted in the ticket (one line), and similar places checked.</li>
+<li>No new errors in the logs after release.</li></ul>
+<h2>5. Do not</h2>
+<ul><li>Mix several problems in one bug: one bug, one cause.</li>
+<li>Write "doesn't work" without saying what happens instead.</li>
+<li>Paste passwords, tokens or customers' personal data; mask them in screenshots and logs.</li>
+<li>Reopen an old, closed bug for a new symptom: create a new one and link it.</li></ul>
+</body></html>
