@@ -6,6 +6,8 @@ versions: [SemVer](https://semver.org/). Newest first.
 ## [Unreleased]
 ### Added
 - Three PDF guides as reference files for the AI: writing good Jira tickets, acceptance criteria and Definition of Done, bug reports (`npm run seed -- <PROJECT>` uploads them).
+### Changed
+- Tickets are written in English, also when the request is in another language (a project's instructions can choose another language).
 ### Fixed
 - The bot no longer stops at startup when Jira is briefly unreachable: it retries 5 times before giving up.
 

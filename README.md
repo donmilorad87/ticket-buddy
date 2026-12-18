@@ -13,6 +13,7 @@ docker compose up -d      # Postgres 17 on 127.0.0.1:5442 (host network)
 cp .env.example .env      # fill in the tokens
 npm install
 npm test                  # unit tests (node:test)
+npm run lint              # ESLint (family standard + typescript-eslint)
 npm run dev               # Socket Mode (WebSocket): no public URL needed
 ```
 
@@ -20,7 +21,7 @@ Reference instructions, per-type templates and PDF guides: `npm run seed -- TB` 
 
 ## CI/CD (`.github/workflows/ci-cd.yml`)
 
-- Push or PR to `master`: typecheck, tests, `npm audit`.
+- Push or PR to `master`: lint, typecheck, tests, `npm audit`, and a Docker build check.
 - Tag `vX.Y.Z` (= `package.json` version, with a `CHANGELOG.md` section): the same, then a Docker image
   `ghcr.io/donmilorad87/ticket-buddy:X.Y.Z` + `:latest` and a GitHub Release.
 - Hosting: not Hostinger (shared PHP hosting stops background processes after about an hour and has no Postgres).

@@ -8,7 +8,8 @@
     "start": "tsx src/index.ts",
     "typecheck": "tsc --noEmit",
     "db:generate": "drizzle-kit generate",
-    "seed": "tsx src/seed.ts"
+    "seed": "tsx src/seed.ts",
+    "lint": "eslint ."
   },
   "keywords": [],
   "author": "",
@@ -22,10 +23,13 @@
     "tsx": "^4.23.16"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@types/node": "^22.20.8",
     "@types/pg": "^8.23.1",
     "drizzle-kit": "^0.31.11",
-    "typescript": "^7.1.2"
+    "eslint": "^10.17.0",
+    "typescript": "~6.0.0",
+    "typescript-eslint": "^8.76.0"
   },
   "type": "module"
 }

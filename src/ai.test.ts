@@ -107,3 +107,10 @@ test("defaultGuide exposes the built-in structure per type", () => {
   assert.match(defaultGuide("Bug"), /Steps to reproduce/);
   assert.match(defaultGuide("Whatever"), /Whatever/);
 });
+
+test("tickets are written in English by default, whatever the request's language", () => {
+  const input = buildInput({ issueType: "Bug", projectKey: "TB", instructions: "", request: "login dugme ne radi", files: [] });
+  const system = input[0].content as string;
+  assert.match(system, /Write the ticket in English/);
+  assert.doesNotMatch(system, /same language as the request/);
+});

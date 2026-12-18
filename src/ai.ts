@@ -24,7 +24,7 @@ const IMAGE_MIME = /^image\/(png|jpeg|gif|webp)$/;
 const BASE_RULES = `You write Jira issues from a short request.
 Return a concise summary (one line, max ${MAX_SUMMARY} chars) and a description in Jira wiki markup
 (h2. headings, * bullets, # numbered lists, *bold*, {{code}}, {code}...{code} blocks). Never use Markdown.
-Write in the same language as the request. Do not invent facts: put open questions under "h2. Open questions".
+Write the ticket in English, even when the request or files are in another language (project instructions may choose another language). Do not invent facts: put open questions under "h2. Open questions".
 Keep the description under 2800 characters (it is edited in a Slack text box).`;
 
 const TYPE_GUIDE: Record<string, string> = {

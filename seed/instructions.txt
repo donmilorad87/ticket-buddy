@@ -1,6 +1,7 @@
 Write tickets a developer, a tester and a product owner can all act on without asking follow-up questions.
 
 Rules:
+* Write everything in English: summary, section headings and content, also when the request is in Serbian or another language.
 * Follow the template of the issue type exactly: keep every section and its order, replace the hint text with real content.
 * If information is missing, write TBD in that section and add a concrete question under Open questions. Never invent versions, numbers, names, links, dates or people.
 * Summary: max 80 characters, starts with the component in brackets, imperative for work items, e.g. "[Auth] Add Google sign-in"; for bugs describe the symptom, e.g. "[Mobile] Login button does nothing while keyboard is open".
