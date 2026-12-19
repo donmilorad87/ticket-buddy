@@ -4,6 +4,8 @@ All notable changes to BS Ticket Buddy. Format: [Keep a Changelog](https://keepa
 versions: [SemVer](https://semver.org/). Newest first.
 
 ## [Unreleased]
+### Fixed
+- Postgres and the bot container start again after Docker or the machine restarts, even if they were stopped before.
 
 ## [1.1.0] - 2026-12-18
 ### Added

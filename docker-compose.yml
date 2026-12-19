@@ -4,7 +4,7 @@ services:
   postgres:
     image: postgres:17-alpine
     container_name: ticketbuddy-postgres
-    restart: unless-stopped
+    restart: always
     # host network: Docker on this machine has no free address pools for a bridge network
     network_mode: host
     command: ["postgres", "-p", "5442", "-c", "listen_addresses=127.0.0.1"]
@@ -19,7 +19,7 @@ services:
     image: ghcr.io/donmilorad87/ticket-buddy:latest
     container_name: ticketbuddy-bot
     profiles: ["prod"]
-    restart: unless-stopped
+    restart: always
     network_mode: host
     env_file: .env
     depends_on: [postgres]
